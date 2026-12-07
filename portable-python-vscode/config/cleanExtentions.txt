@@ -1,6 +1,5 @@
 esbenp.prettier-vscode
 github.codespaces
-github.copilot
 github.remotehub
 github.vscode-github-actions
 ms-ceintl.vscode-language-pack-ja
@@ -17,3 +16,4 @@ ms-toolsai.vscode-jupyter-slideshow
 ms-vscode.remote-repositories
 yzhang.markdown-all-in-one
 octop162.markdown-table-editor
+kawaba.spd-editor

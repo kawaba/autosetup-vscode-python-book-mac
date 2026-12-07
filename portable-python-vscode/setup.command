@@ -94,53 +94,62 @@ fi
 echo ""
 
 # ============================================================
-# 1b. フォント (HackGen) のインストール
+# 1b. フォント (PlemolJP HS) のインストール
 # ============================================================
 # SPD の罫線 (─│├└┬) を全角幅で表示して、縦罫線の位置をそろえるために使う。
-# HackGen (Console でない方) は罫線が全角幅。Mac 標準の等幅フォント (Menlo など) は
-# 罫線が半角幅なので、日本語と混ざると縦罫線がずれる。
+# SPD エディタ・Eclipse 版・Windows 版と同じ PlemolJP HS にそろえている。
+# Mac 標準の等幅フォント (Menlo など) は罫線が半角幅なので、日本語と混ざると縦罫線がずれる。
 # Homebrew は管理者権限が必要で学校の Mac などでは使えないため、GitHub の配布 zip から
 # 直接取得し、管理者権限の要らない ~/Library/Fonts に置く。
 # フォントは OS 全体へのインストールとなり、Python のポータブル性とは無関係。
 # 失敗してもセットアップは続ける (VS Code は settings.json の代わりのフォントで表示する)。
-echo -e "${GREEN}フォント (HackGen) をセットアップ中...${NC}"
+echo -e "${GREEN}フォント (PlemolJP HS) をセットアップ中...${NC}"
 
-HACKGEN_VERSION="v2.10.0"
-HACKGEN_FILES=("HackGen-Regular.ttf" "HackGen-Bold.ttf")
+PLEMOL_VERSION="v3.1.0"
+# 配布 zip (約 220MB) の SHA256。バージョンを上げるときは両方を直す
+PLEMOL_SHA256="3da6bafa30bd51bd6a7ab9c2cadc21b005565f4af5099df02b54e6eb5c9caf85"
+PLEMOL_FILES=("PlemolJPHS-Regular.ttf" "PlemolJPHS-Bold.ttf")
 USER_FONT_DIR="$HOME/Library/Fonts"
 
 # set -e は「if ! 関数」の中では効かないので、失敗は 1 つずつ return 1 で返す
-install_hackgen() {
-    local f tmp zip_dir missing=0
-    for f in "${HACKGEN_FILES[@]}"; do
+install_plemoljp() {
+    local f tmp zip_name hash missing=0
+    for f in "${PLEMOL_FILES[@]}"; do
         [ -f "$USER_FONT_DIR/$f" ] || missing=1
     done
     if [ "$missing" -eq 0 ]; then
-        echo -e "  ${YELLOW}★ HackGen は既にインストールされています。スキップします。${NC}"
+        echo -e "  ${YELLOW}★ PlemolJP HS は既にインストールされています。スキップします。${NC}"
         return 0
     fi
 
     tmp=$(mktemp -d) || return 1
-    zip_dir="HackGen_${HACKGEN_VERSION}"
+    zip_name="PlemolJP_HS_${PLEMOL_VERSION}"
 
-    echo "  HackGen ${HACKGEN_VERSION} をダウンロード中..."
-    curl -fL --retry 3 -o "$tmp/hackgen.zip" \
-        "https://github.com/yuru7/HackGen/releases/download/${HACKGEN_VERSION}/${zip_dir}.zip" \
+    echo "  PlemolJP HS ${PLEMOL_VERSION} をダウンロード中..."
+    curl -fL --retry 3 -o "$tmp/plemoljp.zip" \
+        "https://github.com/yuru7/PlemolJP/releases/download/${PLEMOL_VERSION}/${zip_name}.zip" \
         || { rm -rf "$tmp"; return 1; }
 
+    hash=$(shasum -a 256 "$tmp/plemoljp.zip" | awk '{print $1}')
+    if [ "$hash" != "$PLEMOL_SHA256" ]; then
+        echo -e "  ${YELLOW}SHA256 が一致しません ($hash)${NC}"
+        rm -rf "$tmp"
+        return 1
+    fi
+
     mkdir -p "$USER_FONT_DIR" || { rm -rf "$tmp"; return 1; }
-    for f in "${HACKGEN_FILES[@]}"; do
-        # -j: zip 内のフォルダ (HackGen_v2.10.0/) を付けずに取り出す
-        unzip -q -o -j "$tmp/hackgen.zip" "$zip_dir/$f" -d "$tmp" \
+    for f in "${PLEMOL_FILES[@]}"; do
+        # -j: zip 内のフォルダ (PlemolJP_HS_v3.1.0/PlemolJP_HS/) を付けずに取り出す
+        unzip -q -o -j "$tmp/plemoljp.zip" "$zip_name/PlemolJP_HS/$f" -d "$tmp" \
             && cp "$tmp/$f" "$USER_FONT_DIR/" \
             || { rm -rf "$tmp"; return 1; }
     done
     rm -rf "$tmp"
-    echo -e "  ${GREEN}HackGen を $USER_FONT_DIR にインストールしました${NC}"
+    echo -e "  ${GREEN}PlemolJP HS を $USER_FONT_DIR にインストールしました${NC}"
 }
 
-if ! install_hackgen; then
-    echo -e "  ${YELLOW}警告: HackGen フォントをインストールできませんでした${NC}"
+if ! install_plemoljp; then
+    echo -e "  ${YELLOW}警告: PlemolJP HS フォントをインストールできませんでした${NC}"
     echo -e "  ${YELLOW}  SPD の縦罫線がずれる場合は、README の「トラブルシューティング」を参照してください${NC}"
 fi
 
@@ -528,7 +537,8 @@ echo -e "  ${GRAY}メニューが英語表示のときは、Cmd+Q で終了し�
 echo ""
 echo -e "${WHITE}インストールされた環境:${NC}"
 echo -e "  ${GRAY}・Python 3.13 (自己完結型スタンドアロンビルド)${NC}"
-echo -e "  ${GRAY}・VS Code (Mac版 / $VSCODE_OS)${NC}"
+echo -e "  ${GRAY}・VS Code (Mac版 / $VSCODE_OS。SPD エディタを含む)${NC}"
+echo -e "  ${GRAY}・PlemolJP HS フォント (SPD 表示用)${NC}"
 echo -e "  ${GRAY}・Python ライブラリ (numpy, pandas, jupyter 等)${NC}"
 echo ""
 

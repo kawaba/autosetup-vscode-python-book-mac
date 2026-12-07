@@ -1,8 +1,10 @@
 # このリポジトリで作業するときの約束
 
-Mac 版の Portable Python + VS Code セットアップ（`kawaba/autosetup-vscode-python-book-mac`）。
-Windows 版は `kawaba/autosetup-vscode-python-book`。使い方の説明や GitHub Copilot の設定ガイドは
-Windows 版に載せている。
+SPD Starter Kit for Visual Studio Code（Python・Mac 版）（`kawaba/autosetup-vscode-python-book-mac`）。
+Windows 版は `kawaba/autosetup-vscode-python-book`。GitHub Copilot の設定ガイドと
+Python インタープリタの選択などの画面つきの説明は Windows 版に載せている。
+SPD エディタ・変換ルール（`workspace/.github`）・フォント・ワークスペース設定は Windows 版とそろえる
+（`.github` は SPD2Code の `Python/` と同じもの。Mac に固有なのはフォントの予備とターミナルのフォントだけ）。
 
 ## 応答のしかた（利用者からの依頼）
 
@@ -17,7 +19,7 @@ Windows 版に載せている。
 ## 構成
 
 - `portable-python-vscode/setup.command`: セットアップ本体。Python（python-build-standalone）、
-  pip ライブラリ、VS Code、拡張機能、HackGen フォント、`VS Code Python.app` を用意し、Dock に置く。
+  pip ライブラリ、VS Code、拡張機能（SPD エディタを含む）、PlemolJP HS フォント、`VS Code Python.app` を用意し、Dock に置く。
   完了時に `config/` を自分で削除する。
 - `portable-python-vscode/launch-vscode.command`: VS Code の起動スクリプト。
 - `portable-python-vscode/VS Code Python.app`: `setup.command` が `osacompile` で生成する起動用アプリ
@@ -34,12 +36,16 @@ Windows 版に載せている。
   必要なものは GitHub などから `curl` で直接取得する。
 - **管理者権限が要らない方法だけを使う。** フォントは `~/Library/Fonts` に置く。
 - **フォント**
-  - エディター（`editor.fontFamily`）は **HackGen**。SPD の罫線（`─│├└┬`）が全角幅で、
-    日本語と混ざっても縦罫線がそろう。`HackGen Console` は罫線が半角幅なので使わない。
-    Mac 標準の Menlo も罫線が半角幅でずれる。
+  - エディター（`editor.fontFamily`）は **PlemolJP HS**。SPD の罫線（`─│├└┬`）が全角幅で、
+    日本語と混ざっても縦罫線がそろう。SPD エディタ・Eclipse 版・Windows 版と同じフォントにそろえている
+    （2026-12-05 に HackGen から変更。2026-12-07 に Mac の実機で縦罫線がそろうことを確認した）。
+    Mac 標準の Menlo は罫線が半角幅でずれる。
   - ターミナル（`terminal.integrated.fontFamily`）は **Menlo**。ターミナルは罫線を半角 1 マスとして
-    扱うので、HackGen だと表示が崩れる。指定しないと `editor.fontFamily` が使われるので、必ず指定する。
-  - HackGen は v2.10.0 の配布 zip から `HackGen-Regular.ttf` と `HackGen-Bold.ttf` だけを取り出す。
+    扱うので、PlemolJP HS だと表示が崩れる。指定しないと `editor.fontFamily` が使われるので、必ず指定する。
+  - フォントの指定は `config/settings.json`（ユーザー設定）と `workspace/.vscode/settings.json` の両方にある。
+  - PlemolJP HS は v3.1.0 の配布 zip（約 220MB）を SHA256 で確かめてから、
+    `PlemolJPHS-Regular.ttf` と `PlemolJPHS-Bold.ttf` だけを取り出す。
+    バージョンを上げるときは `PLEMOL_VERSION` と `PLEMOL_SHA256` を両方直す。
 - **起動の流れ**: `VS Code Python.app` → `launch-vscode.command` →
   `open -a ... --env VSCODE_PORTABLE=... --args --locale=ja --disable-workspace-trust workspace`
   - `open` で起動すると VS Code がターミナルから切り離される（ターミナルを閉じても終了しない）。
@@ -86,7 +92,10 @@ Windows 版に載せている。
 
 ## 未解決の課題
 
-- 特になし。以前の「日本語になるまで何回か再起動が必要」は、上の「日本語表示」と
+- 特になし。2026-12-05 の変更（SPD エディタの追加、フォントを PlemolJP HS に変更、ワークスペース設定を
+  Windows 版にそろえた）は、2026-12-07 に Mac の実機で確認した（setup.command の通しの実行、
+  Font Book の PlemolJP HS、.spd が SPD エディタで開くこと、SPD の縦罫線がそろうこと）。
+- 以前の「日本語になるまで何回か再起動が必要」は、上の「日本語表示」と
   ✕ で閉じても終了しないこと（「起動の流れ」）が原因だった。
   2026-10-04 に Mac の実機で、最初の起動から日本語になること、✕ で閉じて起動し直しても workspace が
   開くこと、Dock に「VS Code Python」が置かれることを確認した。

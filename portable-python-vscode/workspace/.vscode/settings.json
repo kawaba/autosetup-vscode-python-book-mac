@@ -3,18 +3,21 @@
   "python.defaultInterpreterPath": "${env:PORTABLE_PYTHON_PATH}",
 
   // 外観
-  "workbench.colorTheme": "Default Light+",
+  "workbench.colorTheme": "Light+",
   "workbench.startupEditor": "none",
   "workbench.editor.empty.hint": "hidden",
   "workbench.secondarySideBar.defaultVisibility": "visible",
+  // SPD の罫線を全角幅で表示して縦罫線をそろえるため PlemolJP HS を使う（setup.command がインストールする）
+  "editor.fontFamily": "'PlemolJP HS', 'Osaka-Mono', Menlo, monospace",
+  "editor.fontSize": 14,
 
   // エディタ
   "files.autoSave": "afterDelay",
-  "editor.formatOnSave": true,
+  "editor.formatOnSave": false,
   "editor.defaultFormatter": "ms-python.black-formatter",
   "editor.tabSize": 4,
   "editor.insertSpaces": true,
-  "editor.renderWhitespace": "boundary",
+  "editor.renderWhitespace": "all",
 
   // 隠しファイル
   "files.exclude": {
@@ -25,7 +28,7 @@
   "terminal.integrated.env.windows": {
     "PYTHONIOENCODING": "utf-8"
   },
-  // ターミナルは罫線を半角1マスとして扱うので、罫線が全角幅の HackGen は使わない
+  // ターミナルは罫線を半角1マスとして扱うので、罫線が全角幅の PlemolJP HS は使わない
   // (Menlo は macOS 標準の等幅フォント。日本語はヒラギノで補われる)
   "terminal.integrated.fontFamily": "Menlo, monospace",
   "terminal.integrated.scrollback": 20000,
@@ -42,7 +45,6 @@
 
   // Python関連
   "python-envs.defaultEnvManager": "ms-python.python:system",
-  "python-envs.pythonProjects": [],
   "python.useEnvironmentsExtension": true,
 
   "python.languageServer": "Pylance",
@@ -52,7 +54,7 @@
 
   "python.terminal.executeInFileDir": true,
   "python.createEnvironment.trigger": "off",
-  "python.testing.pytestEnabled": false,
+  "python.testing.pytestEnabled": true,
 
   // GitHub Copilot
   "github.copilot.enable": {
@@ -65,15 +67,11 @@
   // Copilot Chat タブを自動表示しない
   "github.copilot.chat.autoShow": false,
 
-  // 初回ガイドやWalkthroughの自動表示も抑止
-  "workbench.welcomePage.walkthroughs.openOnInstall": false,
-  "workbench.welcomePage.walkthroughs.openOnStartup": false,
-  "workbench.welcomePage.experimental.startPageEnabled": false,
-
-  // 更新と通信
-  // (update.mode / extensions.autoUpdate 等は User 設定でのみ有効なため、
-  //  ワークスペース設定からは削除。config/settings.json 側で設定済み)
-  "extensions.ignoreRecommendations": true,
+  // 注意: 更新・拡張機能の自動更新・テレメトリ・ワークスペース信頼などの
+  //       「ユーザー設定専用(application スコープ)」の設定は、ここ(ワークスペース設定)
+  //       に書くと「ワークスペースに書き込めません」警告が出るため、ここには置かない。
+  //       これらは config/settings.json 経由でユーザー設定
+  //       (vscode/data/user-data/User/settings.json) 側に集約している。
 
   // 複数ファイルを開く
   "workbench.editor.enablePreview": false,
