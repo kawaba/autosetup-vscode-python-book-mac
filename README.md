@@ -168,6 +168,10 @@ Python インタープリタの選択と GitHub Copilot の準備は、Windows �
 
 拡張子が `.spd` のファイルを作って開くと、SPD エディタで SPD を作成・編集できます。操作方法は「[SPD エディタの基本的な操作方法](https://k-webs.jp/spd/documents/howto-spdeditor.html)」を見てください。
 
+#### サンプルの SPD
+
+`workspace/SPD` フォルダに、サンプルの SPD **サンプル.spd** が入っています。キーボードから入力した整数を、0 が入力されるまで足していき、最後に合計を表示する「電卓プログラム」の SPD です。開くと SPD エディタで表示されるので、SPD の書き方の例として使ってください。
+
 #### SPD エディタの自動更新
 
 SPD エディタは、Dock の **VS Code Python**（または `launch-vscode.command`）で起動するたびに、新しい版が出ていないかを裏で確かめ、出ていれば更新します。
