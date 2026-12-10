@@ -62,6 +62,12 @@ SPD エディタ・変換ルール（`workspace/.github`）・フォント・ワ
     workspace を開かせる。
   - この Mac にはほかの場所の VS Code も同時に動いていることがある（バンドル ID は同じ）。
     プロセスは実行ファイルのフルパス（`ps -axo comm=`）で見分ける。
+  - `config/settings.json` で VS Code 本体と拡張機能の自動更新は止めている（授業の環境を固定するため）。
+    SPD エディタ（`kawaba.spd-editor`）だけは、`launch-vscode.command` が起動のたびに
+    `code --install-extension kawaba.spd-editor --force` を裏で実行して最新にする（新しい版は次の起動から使われる。
+    `--force` は新しい版があるときだけ入れ直し、最新なら何もしない）。`do shell script` が終わりを待たないよう、
+    入出力を `/dev/null` につないで `nohup … &` で切り離している。Windows 版の `launch-vscode.bat` も同じことをしている
+    （2026-12-10）。
 - **日本語表示**: VS Code は表示言語を起動した瞬間に決めるが、翻訳の一覧
   `vscode/data/user-data/languagepacks.json` は初めて起動したときに作られる。そのままだと最初の起動は
   必ず英語になるので、`setup.command` の最後に一度隠して起動し（`open -g -j`）、一覧ができたら

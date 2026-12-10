@@ -21,13 +21,24 @@ if [ ! -d "$VSCODE_APP" ]; then
     exit 1
 fi
 
+CODE_BIN="$VSCODE_APP/Contents/Resources/app/bin/code"
+
+# SPD エディタ (拡張機能 kawaba.spd-editor) だけを裏で最新にする。新しい版は次の起動から使われる
+# - config/settings.json で拡張機能の自動更新は止めているので、SPD エディタだけここで更新する
+# - --force は新しい版があるときだけ入れ直す (最新なら何もしない)。オフラインのときは失敗するだけ
+# - VS Code Python.app の do shell script は、出力がつながったままの子プロセスが終わるまで待つので、
+#   入出力を /dev/null につなぎ、nohup と & で切り離す
+if [ -x "$CODE_BIN" ]; then
+    VSCODE_PORTABLE="$VSCODE_DATA" nohup "$CODE_BIN" --install-extension kawaba.spd-editor --force \
+        </dev/null >/dev/null 2>&1 &
+fi
+
 # このフォルダの VS Code が既に動いているかを調べる。
 # Mac では ✕ でウインドウを閉じてもアプリは終了しない (終了は Cmd+Q)。
 # 動いている VS Code に open -a で --args を渡しても無視され、空のウインドウが開くだけになる。
 # そのときは付属の code コマンドで、動いている VS Code に workspace を開かせる。
 # (ほかの場所の VS Code と区別するため、実行ファイルのフルパスで比べる)
 VSCODE_EXE="$VSCODE_APP/Contents/MacOS/Code"
-CODE_BIN="$VSCODE_APP/Contents/Resources/app/bin/code"
 if ps -axo comm= | grep -qxF "$VSCODE_EXE"; then
     echo "VS Code は起動済みです。workspace を開きます..."
     VSCODE_PORTABLE="$VSCODE_DATA" "$CODE_BIN" "$WORKSPACE_DIR"
